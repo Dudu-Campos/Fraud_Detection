@@ -5,3 +5,5 @@ licitações/Cross_ass.png
 licitações/data/
 licitações/__pycache__
 data_process/
+.venv
+licitações/lib

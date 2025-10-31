@@ -9,11 +9,11 @@ import plotly.graph_objs as go
 df= pd.read_csv("/srv12t/educampos/Fraud_Detection/data_process/Source_UG_Empresa.csv")
 df_labels = pd.read_csv("/srv12t/educampos/Fraud_Detection/data_process/Labels.csv")
 
-raw_data = pd.read_csv("/srv12t/educampos/Fraud_Detection/data_process/Source_UG_Empresa.csv")
+raw_data = pd.read_csv("/srv12t/educampos/Fraud_Detection/data_process/Source_Empresa_Item.csv")
 
 
 
-Graph = nx.from_pandas_edgelist(df=raw_data[(raw_data["timestamp"] > "2024-01-01") & (raw_data["timestamp"] < "2024-12-01")],
+Graph = nx.from_pandas_edgelist(df=raw_data.head(1000),
                                        source="source",
                                        target="destination",
                                        edge_attr="measure",
@@ -719,4 +719,4 @@ def _rc_cluster_cost(ary):
     return sum(int_bits(cst))
 
 image = plot_cross_associations(nx.adjacency_matrix(Graph))
-image.savefig(""" Cross_ass """)
+image.savefig("""Emp_Item.png""")
